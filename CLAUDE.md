@@ -18,7 +18,7 @@ Fallback if `direnv` isn't set up: `nix develop --impure -c <command>`
 
 If you see `command not found: node`/`npm`, you forgot this prefix.
 
-Run `npm run dev` in the background; don't block on it. There is no test suite (CI runs lint and build only), and deploys are manual (`npm run deploy`).
+Run `npm run dev` in the background; don't block on it. There is no test suite and no CI: check changes with `npm run lint` and `npm run build`. Deploys are manual (`npm run deploy`).
 
 For UI changes, don't rely on a successful build alone — run the dev server and verify visually in a browser.
 

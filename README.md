@@ -51,8 +51,6 @@ npx wrangler dev --config workers/contact-form-handler/wrangler.jsonc --port 878
 
 `.env.development` already points `next dev` at Turnstile's test sitekey and at `http://localhost:8787/`.
 
-CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs lint and build on every push and pull request to `main`.
-
 ## Working with Claude Code
 
 I built most of this site with [Claude Code](https://claude.com/claude-code), the same way I work on client projects:
