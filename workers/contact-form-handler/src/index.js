@@ -85,7 +85,7 @@ async function verifyTurnstile(token, request, env) {
   return true;
 }
 
-export default {
+const handler = {
   async fetch(request, env) {
     const cors = corsHeaders(request, env);
 
@@ -184,3 +184,5 @@ export default {
     }
   },
 };
+
+export default handler;
