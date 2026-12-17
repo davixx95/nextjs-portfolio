@@ -1,6 +1,8 @@
 name: CI
 
-# Verification only: deploys stay manual (`npm run deploy`).
+# Verification only. Cloudflare Pages deploys on its own: production on
+# every push to main, previews for other branches, without waiting for
+# this workflow. So merge to main only once these checks are green.
 # Checks run as parallel jobs, and actions are pinned to commit SHAs
 # so an upstream release can't change the pipeline underneath us.
 

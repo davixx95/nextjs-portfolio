@@ -18,7 +18,9 @@ Fallback if `direnv` isn't set up: `nix develop --impure -c <command>`
 
 If you see `command not found: node`/`npm`, you forgot this prefix.
 
-Run `npm run dev` in the background; don't block on it. Check changes with `npm run lint`, `npm run typecheck`, `npm test` (Vitest) and `npm run build`; GitHub Actions runs the same four on every push and PR. CI only verifies: deploys are manual (`npm run deploy`).
+Run `npm run dev` in the background; don't block on it. Check changes with `npm run lint`, `npm run typecheck`, `npm test` (Vitest) and `npm run build`; GitHub Actions runs the same four on every push and PR.
+
+**Deploys are automatic, and they don't wait for CI.** Cloudflare Pages is connected to the GitHub repo: every push to `main` deploys production (davide.fedele.dev), and every other branch gets a preview at `<branch>.nextjs-portfolio-7ch.pages.dev`. Never push straight to `main`: work on a branch, open a PR, and merge only once CI is green. `npm run deploy` is just a manual fallback.
 
 For UI changes, don't rely on a successful build alone — run the dev server and verify visually in a browser.
 

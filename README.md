@@ -25,7 +25,7 @@ Browser ──static files──▶ Cloudflare Pages   (next build → ./out)
                                              └─ Resend HTTP API ──▶ my inbox
 ```
 
-- **Static export, no server.** `next.config.ts` sets `output: "export"`. The build output in `out/` is uploaded to Cloudflare Pages with `wrangler pages deploy`.
+- **Static export, no server.** `next.config.ts` sets `output: "export"`. Cloudflare Pages is connected to this repo: every push to `main` runs `npm run build` and deploys `out/` to production, and every other branch gets a preview deployment. `npm run deploy` (`wrangler pages deploy`) can still push a local build by hand.
 - **Content is JSON.** Profile copy, experience, skills, projects (with case studies), metrics, "how I work" and the hero stack live in [`src/data/`](src/data). Years of experience are computed from the career start date in `profile.json`, never hard-coded. Their shapes are typed in [`src/types/index.ts`](src/types/index.ts), and the section components only render what's there.
 - **Contact form.** [`ContactModal.tsx`](src/components/ui/ContactModal.tsx) renders a Turnstile widget and posts the form to the Worker in [`workers/contact-form-handler/`](workers/contact-form-handler). The Worker:
   - allows CORS only for the origins I list;
@@ -58,7 +58,7 @@ npx wrangler dev --config workers/contact-form-handler/wrangler.jsonc --port 878
 
 ## Verification
 
-[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs lint, type checking, tests and the build as parallel jobs on every push and pull request, with each action pinned to a commit SHA. Deploys stay manual; CI is there so every change is checked.
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs lint, type checking, tests and the build as parallel jobs on every push and pull request, with each action pinned to a commit SHA. CI doesn't deploy, and Pages doesn't wait for it: a push to `main` goes live whether or not CI passes. So changes go through a pull request, and only get merged once CI is green.
 
 The tests cover what would break quietly:
 
