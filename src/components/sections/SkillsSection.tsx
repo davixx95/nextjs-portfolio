@@ -1,8 +1,16 @@
 import React from "react";
-import { SkillCategory } from "@/types";
+import { SkillCategory, SkillTier } from "@/types";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { Cpu } from "lucide-react";
+
+const TIERS: { tier: SkillTier; label: string; badge: "primary" | "standard"; className?: string }[] = [
+  { tier: "core", label: "Core: daily driver", badge: "primary" },
+  { tier: "working", label: "Working: shipped with it recently", badge: "standard" },
+  { tier: "familiar", label: "Familiar", badge: "standard", className: "opacity-60" },
+];
+
+const TIER_ORDER: Record<SkillTier, number> = { core: 0, working: 1, familiar: 2 };
 
 interface SkillsSectionProps {
   skillCategories: SkillCategory[];
@@ -10,10 +18,7 @@ interface SkillsSectionProps {
 
 export function SkillsSection({ skillCategories }: SkillsSectionProps) {
   return (
-    <section
-      id="skills"
-      className="py-20 bg-surface/20 border-y border-border/40"
-    >
+    <section id="skills" className="py-20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
         {/* Section Header */}
         <div className="space-y-2">
@@ -25,9 +30,19 @@ export function SkillsSection({ skillCategories }: SkillsSectionProps) {
             Skills & Core Competencies
           </h2>
           <p className="text-sm text-text-muted max-w-xl">
-            A comprehensive overview of technologies, frameworks, and
-            architecture paradigms I use daily.
+            Tiered honestly: what I reach for every day, what I&apos;ve
+            shipped with recently, and what I&apos;ve used but wouldn&apos;t
+            lead with.
           </p>
+          <ul className="flex flex-wrap gap-2 pt-2">
+            {TIERS.map(({ tier, label, badge, className }) => (
+              <li key={tier}>
+                <Badge variant={badge} className={className}>
+                  {label}
+                </Badge>
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* Categories Grid */}
@@ -38,14 +53,21 @@ export function SkillsSection({ skillCategories }: SkillsSectionProps) {
                 {cat.category}
               </h3>
               <div className="flex flex-wrap gap-2.5">
-                {cat.skills.map((skill) => (
-                  <Badge
-                    key={skill.name}
-                    variant={skill.isPrimary ? "primary" : "standard"}
-                  >
-                    {skill.name}
-                  </Badge>
-                ))}
+                {[...cat.skills]
+                  .sort((a, b) => TIER_ORDER[a.tier] - TIER_ORDER[b.tier])
+                  .map((skill) => {
+                    const tier = TIERS.find((t) => t.tier === skill.tier)!;
+                    return (
+                      <Badge
+                        key={skill.name}
+                        variant={tier.badge}
+                        className={tier.className}
+                        title={tier.label}
+                      >
+                        {skill.name}
+                      </Badge>
+                    );
+                  })}
               </div>
             </Card>
           ))}

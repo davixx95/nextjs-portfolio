@@ -31,6 +31,7 @@ export function Header() {
     { label: "About", href: "#hero" },
     { label: "Metrics", href: "#metrics" },
     { label: "Experience", href: "#experience" },
+    { label: "How I Work", href: "#how-i-work" },
     { label: "Skills", href: "#skills" },
     { label: "Projects", href: "#projects" },
   ];

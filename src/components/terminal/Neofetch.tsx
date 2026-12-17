@@ -2,6 +2,7 @@ import React from "react";
 import experienceData from "@/data/experience.json";
 import stackData from "@/data/stack.json";
 import { WorkExperience } from "@/types";
+import { PROFILE, yearsLabel } from "@/lib/profile";
 
 /** Facts about the machine shown in `neofetch` / `uname`. Edit freely. */
 export const MACHINE = {
@@ -11,8 +12,6 @@ export const MACHINE = {
   kernel: "6.18.60",
   shell: "zsh",
 };
-
-export const CAREER_START_YEAR = 2022;
 
 // neofetch's "nixos_small" logo
 const LOGO = String.raw`  \\  \\ //
@@ -63,7 +62,6 @@ const PALETTE = [
 export function Neofetch() {
   const experiences = experienceData as WorkExperience[];
   const current = experiences.find((e) => e.isCurrent);
-  const years = new Date().getFullYear() - CAREER_START_YEAR;
   const companies = [...experiences]
     .reverse()
     .map((e) => e.company.split(" ")[0]);
@@ -71,15 +69,15 @@ export function Neofetch() {
   const rows: [string, string][] = [
     ["OS", MACHINE.os],
     ["Kernel", MACHINE.kernel],
-    ["Uptime", `${years}+ years shipping React`],
+    ["Uptime", `${yearsLabel(new Date())} years shipping React`],
     ["Shell", MACHINE.shell],
     [
       "Role",
-      current ? `${current.role} @ ${current.company}` : "Front End Developer",
+      current ? `${current.role} @ ${current.company}` : PROFILE.title,
     ],
     ["Focus", "Enterprise web apps"],
     ["History", companies.join(" → ")],
-    ["Location", "Rome, Italy (Remote)"],
+    ["Location", `${PROFILE.location} (Remote)`],
     ["Stack", (stackData as string[]).join(", ")],
   ];
 

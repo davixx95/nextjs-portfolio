@@ -1,61 +1,57 @@
 [
   {
-    "category": "Languages & Core",
+    "category": "Frontend",
     "skills": [
-      { "name": "TypeScript", "isPrimary": true },
-      { "name": "JavaScript (ES6+)", "isPrimary": true },
-      { "name": "HTML5", "isPrimary": true },
-      { "name": "CSS3 / SASS", "isPrimary": false }
+      { "name": "TypeScript", "tier": "core" },
+      { "name": "React", "tier": "core" },
+      { "name": "Next.js", "tier": "core" },
+      { "name": "Tailwind CSS", "tier": "core" },
+      { "name": "Vue 3", "tier": "working" },
+      { "name": "Angular", "tier": "working" },
+      { "name": "MUI", "tier": "working" },
+      { "name": "Three.js", "tier": "familiar" }
     ]
   },
   {
-    "category": "Frameworks & Libraries",
+    "category": "State & Data",
     "skills": [
-      { "name": "React", "isPrimary": true },
-      { "name": "Next.js", "isPrimary": true },
-      { "name": "Tailwind CSS", "isPrimary": true },
-      { "name": "Vue", "isPrimary": false },
-      { "name": "Angular", "isPrimary": false },
-      { "name": "MUI / Bootstrap", "isPrimary": false }
+      { "name": "REST APIs", "tier": "core" },
+      { "name": "Zustand", "tier": "working" },
+      { "name": "Pinia", "tier": "working" },
+      { "name": "Recharts", "tier": "working" },
+      { "name": "Recoil", "tier": "familiar" },
+      { "name": "RxJS", "tier": "familiar" }
     ]
   },
   {
-    "category": "State, Data & Charts",
+    "category": "Testing & Quality",
     "skills": [
-      { "name": "Recoil", "isPrimary": true },
-      { "name": "REST API", "isPrimary": true },
-      { "name": "Recharts", "isPrimary": true },
-      { "name": "Zustand", "isPrimary": false },
-      { "name": "RxJS", "isPrimary": false }
+      { "name": "Vitest", "tier": "core" },
+      { "name": "Jest", "tier": "core" },
+      { "name": "Testing Library", "tier": "core" },
+      { "name": "Sentry", "tier": "working" },
+      { "name": "E2E testing", "tier": "working" }
     ]
   },
   {
-    "category": "Testing & QA",
+    "category": "Platform & Delivery",
     "skills": [
-      { "name": "Jest", "isPrimary": true },
-      { "name": "Vitest", "isPrimary": true },
-      { "name": "React Testing Library", "isPrimary": true },
-      { "name": "Protractor / E2E Testing", "isPrimary": false }
-    ]
-  },
-  {
-    "category": "Full-Stack & DevOps",
-    "skills": [
-      { "name": "Node.js", "isPrimary": true },
-      { "name": "GitHub Actions", "isPrimary": true },
-      { "name": "Capacitor", "isPrimary": false },
-      { "name": "CI/CD (Jenkins)", "isPrimary": false },
-      { "name": "Docker", "isPrimary": false },
-      { "name": "Vercel", "isPrimary": false },
-      { "name": "Git & Jira", "isPrimary": false }
+      { "name": "GitHub Actions", "tier": "core" },
+      { "name": "Node.js", "tier": "core" },
+      { "name": "Vercel", "tier": "working" },
+      { "name": "Capacitor", "tier": "working" },
+      { "name": "Cloudflare Workers", "tier": "working" },
+      { "name": "Module Federation", "tier": "familiar" },
+      { "name": "Docker", "tier": "familiar" },
+      { "name": "Jenkins", "tier": "familiar" }
     ]
   },
   {
     "category": "AI-Assisted Development",
     "skills": [
-      { "name": "Claude Code", "isPrimary": true },
-      { "name": "Agentic workflows", "isPrimary": false },
-      { "name": "Test-driven verification", "isPrimary": false }
+      { "name": "Claude Code", "tier": "core" },
+      { "name": "Test-first agent loops", "tier": "core" },
+      { "name": "Diff review", "tier": "core" }
     ]
   }
 ]

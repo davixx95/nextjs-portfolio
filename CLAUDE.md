@@ -18,7 +18,7 @@ Fallback if `direnv` isn't set up: `nix develop --impure -c <command>`
 
 If you see `command not found: node`/`npm`, you forgot this prefix.
 
-Run `npm run dev` in the background; don't block on it. There is no test suite and no CI: check changes with `npm run lint` and `npm run build`. Deploys are manual (`npm run deploy`).
+Run `npm run dev` in the background; don't block on it. Check changes with `npm run lint`, `npm run typecheck`, `npm test` (Vitest) and `npm run build`; GitHub Actions runs the same four on every push and PR. CI only verifies: deploys are manual (`npm run deploy`).
 
 For UI changes, don't rely on a successful build alone — run the dev server and verify visually in a browser.
 
@@ -30,7 +30,7 @@ For UI changes, don't rely on a successful build alone — run the dev server an
 
 **Local contact-form dev.** `.env.development` points `next dev` at Cloudflare's Turnstile test sitekey and `http://localhost:8787/`. Run the Worker locally with `wrangler dev --config workers/contact-form-handler/wrangler.jsonc` (or the `worker` entry in `.claude/launch.json`) after copying `workers/contact-form-handler/.dev.vars.example` to `.dev.vars` next to it; it uses the test secret and `EMAIL_DRY_RUN=true`. On NixOS, workerd needs `NODE_EXTRA_CA_CERTS` (set in `flake.nix`) for outbound TLS.
 
-**Content is data-driven via JSON.** To change site content (experience entries, skills, projects, metrics), edit the JSON in `src/data/`, not the components — the shapes are enforced by the interfaces in `src/types/index.ts`.
+**Content is data-driven via JSON.** To change site content (profile copy, experience, skills, projects, metrics, how-i-work), edit the JSON in `src/data/`, not the components. The shapes are the interfaces in `src/types/index.ts`, and `src/data/content.test.ts` checks them. `profile.json` is the single source for name, title, bio, links and career start; the hero, metadata, JSON-LD, social card and terminal all read it through `src/lib/profile.ts`. Never hard-code years of experience: use `{years}` in copy or `yearsLabel()`.
 
 **Anchor navigation uses `history.pushState`, not `router.push`.** `Header.tsx`'s `handleNavClick` intercepts anchor clicks to section IDs, pushes state manually (this is a static scroll site, not routed pages) and smooth-scrolls, offsetting by the sticky header's height.
 

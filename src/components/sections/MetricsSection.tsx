@@ -1,6 +1,7 @@
 import React from "react";
 import { Metric } from "@/types";
 import { Card } from "@/components/ui/Card";
+import { YearsOfExperience } from "@/components/ui/YearsOfExperience";
 
 interface MetricsSectionProps {
   metrics: Metric[];
@@ -24,7 +25,11 @@ export function MetricsSection({ metrics }: MetricsSectionProps) {
                 {metric.label}
               </div>
               <div className="text-4xl md:text-5xl font-mono font-bold text-primary tracking-tight">
-                {metric.value}
+                {metric.computed === "yearsOfExperience" ? (
+                  <YearsOfExperience />
+                ) : (
+                  metric.value
+                )}
               </div>
               <p className="text-xs text-text-muted font-sans leading-relaxed">
                 {metric.description}

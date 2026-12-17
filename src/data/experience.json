@@ -8,10 +8,11 @@
     "isCurrent": true,
     "type": "Full-Time",
     "highlights": [
-      "Maintain and extend the Next.js application behind Gleater, a smart fridge retail platform for client Pellegrini: QR-based unlock and checkout, plus a companion web storefront for office meal delivery, shipped to iOS and Android with Capacitor.",
-      "Keep Node.js and Next.js up to date and make the GitHub Actions deployment pipeline more reproducible, gaining hands-on exposure across the full stack.",
-      "Ship features with Claude Code in a test-first loop: I scope the change, the agent writes code and tests together, and I review the diff and validate it in CI before merging.",
-      "Built the frontend of a real-time telemetry dashboard for pharmaceutical client Alfasigma, moving state management from useEffect chains to Recoil selectors and shipping Recharts analytics views."
+      "Own the Next.js codebase behind Gleater, Pellegrini's smart-fridge retail platform: QR-based unlock and checkout, plus a web storefront for office meal delivery, shipped to web, iOS and Android with Capacitor.",
+      "Restructured the GitHub Actions pipeline: split one monolithic job into parallel unit-test, E2E and build jobs, ran the Vercel and mobile deploys side by side, and pinned action and CLI versions so upstream releases no longer break our builds.",
+      "Own the platform around the app: Node.js and Next.js upgrades, a repaired Sentry integration, and secrets and environment config across environments. Also ship features, such as a showcase mode for large in-store displays.",
+      "Ship with Claude Code in a test-first loop: I scope the change, the agent drafts code and tests together, then I review the diff and CI verifies it before merging.",
+      "Built the frontend of a real-time telemetry dashboard for Alfasigma's factory floor: per-minute REST polling moved from useEffect chains into Recoil selectors, Recharts analytics views, and Vitest unit tests."
     ],
     "techStack": [
       "Next.js",
@@ -20,6 +21,8 @@
       "Capacitor",
       "Node.js",
       "GitHub Actions",
+      "Vercel",
+      "Sentry",
       "Claude Code",
       "Recoil",
       "Recharts",
@@ -35,12 +38,12 @@
     "isCurrent": false,
     "type": "Full-Time",
     "highlights": [
-      "Onboarded quickly onto BigFix, HCL's flagship product, shipping critical features within the first week.",
-      "Built a reusable React component library on top of Material UI (MUI) with a US-based team, standardizing foundations like data tables and buttons across the product.",
+      "Joined BigFix, HCL's flagship endpoint-management product, and had my first change merged within my first week on the team.",
+      "Co-built a shared React component library on Material UI with a US-based team: worked on about a dozen components, including every chart component, standardizing foundations like data tables and buttons across the product.",
       "Developed features across multiple micro-frontends integrated via a Module Federation architecture.",
       "Reviewed PRs regularly in an Agile team, enforcing coding standards and coordinating with engineering teams in the US and India across time zones."
     ],
-    "techStack": ["React", "TypeScript", "Zustand", "MUI", "Module Federation", "BigFix"]
+    "techStack": ["React", "TypeScript", "Zustand", "MUI", "Module Federation"]
   },
   {
     "id": "NTTData",
@@ -51,16 +54,11 @@
     "isCurrent": false,
     "type": "Full-Time",
     "highlights": [
-      "Maintained a zero-defect rate on enterprise projects in the highly regulated banking sector through rigorous QA.",
-      "Built key components for an online course customer journey, backed by a full Jest, React Testing Library and Protractor test suite.",
+      "Worked to a same-day triage standard on banking-sector projects: every issue on the team's boards was fixed or routed to the owning team on the day it came in.",
+      "Built key components for an online course customer journey, backed by a full Jest, Testing Library and Protractor test suite.",
       "Developed an internal legal consulting portal, building complex data tables and multi-page forms with proprietary UI libraries.",
       "Diagnosed and resolved a critical Jenkins CI/CD pipeline failure under a tight deadline, tracing it to a deeply buried library version conflict."
     ],
-    "techStack": [
-      "Angular",
-      "RxJS",
-      "Protractor",
-      "Jenkins CI/CD"
-    ]
+    "techStack": ["Angular", "TypeScript", "RxJS", "Jest", "Jenkins CI/CD"]
   }
 ]

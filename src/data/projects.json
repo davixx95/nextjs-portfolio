@@ -2,45 +2,73 @@
   {
     "id": "gleater",
     "title": "Gleater — Smart Fridge Retail",
-    "description": "Next.js app behind client Pellegrini's smart fridges: QR-based unlock and checkout, plus a companion web storefront for office meal delivery, shipped to iOS and Android with Capacitor. I keep the Node.js/Next.js stack and the GitHub Actions pipeline current, and ship features with Claude Code in a test-first loop.",
+    "description": "Next.js app behind Pellegrini's smart fridges (QR unlock and checkout, plus an office meal-delivery storefront), shipped to web, iOS and Android with Capacitor.",
     "status": "active",
-    "tags": ["Next.js", "TypeScript", "Capacitor", "GitHub Actions", "Claude Code"]
+    "caseStudy": {
+      "problem": "One monolithic CI job gave slow feedback, and unpinned tooling meant builds broke whenever an upstream CLI shipped a new release.",
+      "role": "The platform around the app, end to end: CI/CD, Node.js and Next.js upgrades, Sentry, secrets and env config, plus features like a showcase mode for in-store displays.",
+      "approach": "Split the pipeline into parallel unit-test, E2E and build jobs, ran the Vercel and mobile deploys side by side, and pinned every action and CLI version.",
+      "outcome": "Parallel feedback on every push, and builds that only change when we change them."
+    },
+    "tags": ["Next.js", "TypeScript", "Capacitor", "GitHub Actions", "Vercel", "Sentry"]
+  },
+  {
+    "id": "association-rewrite",
+    "title": "Association Management System Rewrite",
+    "description": "Independent project: a from-scratch Vue 3 frontend replacing a legacy Angular UI for managing members, organizations and mailing lists.",
+    "status": "completed",
+    "caseStudy": {
+      "problem": "A legacy Angular admin app for members, organizations and mailing lists needed a full rebuild on top of a new backend.",
+      "role": "The entire frontend, solo, from the login screen to every view, while another developer built the backend.",
+      "approach": "Vue 3, Vite, Tailwind CSS and Pinia, built around data: about a dozen table views, each tuned to its data, plus user, organization and mailing-list detail views.",
+      "outcome": "A complete replacement frontend delivered against the new API, with nobody else on the frontend."
+    },
+    "tags": ["Vue 3", "TypeScript", "Pinia", "Vite", "Tailwind CSS"]
+  },
+  {
+    "id": "bigfix-ui",
+    "title": "BigFix UI Component Library",
+    "description": "Shared React/MUI component library for HCL's BigFix, built with a US-based team, plus features across its Module Federation micro-frontends.",
+    "status": "completed",
+    "caseStudy": {
+      "problem": "BigFix's UI was split across micro-frontends that needed consistent foundations.",
+      "role": "Contributor to the shared library with a US-based team: about a dozen components, including every chart component.",
+      "approach": "Standardized foundations such as data tables and buttons on top of MUI, and a chart component for every common chart type.",
+      "outcome": "Shared building blocks the product's micro-frontends build on, still growing as older components get reworked."
+    },
+    "tags": ["React", "TypeScript", "Zustand", "MUI", "Module Federation"]
   },
   {
     "id": "portfolio",
     "title": "davide.fedele.dev",
-    "description": "This site: a statically exported Next.js site on Cloudflare Pages with a Three.js hero computer, an interactive terminal, and a contact form handled by a Cloudflare Worker with Turnstile verification. Built with Claude Code.",
+    "description": "This site: a static Next.js export on Cloudflare Pages with a Three.js hero computer, an interactive terminal, and a serverless contact pipeline. Built with Claude Code.",
     "status": "active",
-    "tags": ["Next.js", "Three.js", "Tailwind CSS", "Cloudflare Workers", "Claude Code"],
+    "caseStudy": {
+      "problem": "A static site with no server still needs a contact form that resists spam and keeps API keys off the client.",
+      "role": "Everything: design, frontend, the Cloudflare Worker, tests, CI and deployment.",
+      "approach": "The form posts to a Cloudflare Worker that validates input, verifies the Turnstile token (success, action and hostname) and sends through Resend's HTTP API, with keys stored as Worker secrets.",
+      "outcome": "No server to run, a form bots can't spam, and lint, type checks, tests and a build run in CI on every push."
+    },
+    "tags": ["Next.js", "Cloudflare Workers", "Turnstile", "Three.js", "Vitest", "Claude Code"],
     "githubUrl": "https://github.com/davixx95/nextjs-portfolio",
     "liveUrl": "https://davide.fedele.dev"
   },
   {
     "id": "telemetry",
     "title": "Real-Time Telemetry Dashboard",
-    "description": "Frontend for pharmaceutical client Alfasigma's production telemetry: state management moved from useEffect chains to Recoil selectors for REST API polling, with Recharts-based analytics views.",
+    "description": "Frontend for Alfasigma's internal factory telemetry: REST data polled every minute, analytics views in Recharts.",
     "status": "completed",
-    "tags": ["React", "TypeScript", "Recoil", "Recharts" ]
-  },
-  {
-    "id": "bigfix-ui",
-    "title": "BigFix UI Component Library",
-    "description": "Reusable React component library on top of MUI, built with a US-based team for HCL's BigFix, plus features across micro-frontends integrated via Module Federation.",
-    "status": "completed",
-    "tags": ["React", "TypeScript", "Zustand", "MUI", "Module Federation"]
+    "caseStudy": {
+      "problem": "Per-minute telemetry polling was wired through chains of useEffect, which made the data flow hard to follow.",
+      "approach": "Moved fetching and derived state into Recoil selectors, built the analytics views in Recharts, and covered them with Vitest unit tests."
+    },
+    "tags": ["React", "TypeScript", "Recoil", "Recharts", "Vitest"]
   },
   {
     "id": "ntt-journeys",
     "title": "Customer Journey & Internal Portals",
-    "description": "At NTT DATA: key components for an online course customer journey with a full Jest, React Testing Library and Protractor test suite, and an internal legal consulting portal with complex data tables and multi-page forms.",
+    "description": "At NTT DATA: key components for an online course customer journey with a full Jest, Testing Library and Protractor test suite, and an internal legal consulting portal with complex data tables and multi-page forms.",
     "status": "completed",
-    "tags": ["React", "Angular", "Jest", "Protractor", "Jenkins"]
-  },
-  {
-    "id": "association-rewrite",
-    "title": "Association Management System Rewrite",
-    "description": "Freelance, solo: rebuilt the frontend of a private client's internal management system from scratch, replacing a legacy Angular UI with Vue 3, Vite and Tailwind CSS.",
-    "status": "completed",
-    "tags": ["Vue 3", "TypeScript", "Pinia", "Vite", "Tailwind CSS"]
+    "tags": ["Angular", "TypeScript", "Jest", "Jenkins"]
   }
 ]

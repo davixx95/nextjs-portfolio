@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { PROFILE } from "@/lib/profile";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -30,7 +31,7 @@ export function Footer() {
         </p>
         <div className="flex items-center justify-center gap-4 text-xs font-mono text-text-muted">
           <a
-            href="https://github.com/davixx95"
+            href={PROFILE.links.github}
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-primary transition-colors"
@@ -39,7 +40,7 @@ export function Footer() {
           </a>
           <span>•</span>
           <a
-            href="https://linkedin.com/in/davide-fedele"
+            href={PROFILE.links.linkedin}
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-primary transition-colors"

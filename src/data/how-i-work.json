@@ -1,0 +1,28 @@
+{
+  "intro": "I don't do my best work from memory under a stopwatch, and neither does anyone else. Give me a problem and some time, and I'll get up to speed on the codebase, check my assumptions, and come back with a solution I've verified.",
+  "principles": [
+    {
+      "title": "Read before I write",
+      "body": "I learn the codebase and check my assumptions before changing anything. It's how I've had my first change merged within my first week on a new team."
+    },
+    {
+      "title": "AI drafts, I verify",
+      "body": "Claude Code writes code and tests together. I review every diff and check the result myself, and CI has the final word before anything merges."
+    },
+    {
+      "title": "Own the path to production",
+      "body": "Pipelines, upgrades, error monitoring and environment config are part of shipping a feature, not someone else's problem."
+    },
+    {
+      "title": "Say what I don't know",
+      "body": "When I don't know something, I say so, then go find out. I'd rather ask one more question than ship one more bug."
+    }
+  ],
+  "loop": [
+    "I scope the change",
+    "The agent drafts code + tests",
+    "I review the diff",
+    "CI verifies",
+    "Merge"
+  ]
+}
