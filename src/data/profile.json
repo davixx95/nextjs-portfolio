@@ -1,0 +1,26 @@
+{
+  "name": "Davide Fedele",
+  "title": "Frontend Engineer",
+  "careerStart": "2022-01",
+  "location": "Rome, Italy",
+  "workMode": "Remote-first, open to relocation",
+  "availability": "Open to new roles",
+  "headline": "I ship React & Next.js products",
+  "headlineAccent": "from UI to production",
+  "bio": [
+    "Frontend Engineer with {years} years shipping enterprise web and mobile products.",
+    "I've grown past the UI into the work around it: CI/CD pipelines, platform upgrades and monitoring.",
+    "Now I'm moving to an agent-first workflow, where AI drafts the code and I verify every change with tests and review."
+  ],
+  "summary": "Frontend Engineer in Rome (remote) with {years} years building React and Next.js products for enterprise clients, owning features from UI to CI/CD and verifying AI-assisted work with tests and review.",
+  "languages": ["Italian", "English"],
+  "languagesLabel": "Italian & English (bilingual)",
+  "workAuthorization": "EU citizen",
+  "links": {
+    "email": "davide@fedele.dev",
+    "linkedin": "https://www.linkedin.com/in/davide-fedele/",
+    "github": "https://github.com/davixx95",
+    "repo": "https://github.com/davixx95/nextjs-portfolio",
+    "resume": "/resume.pdf"
+  }
+}

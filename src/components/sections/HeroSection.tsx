@@ -8,6 +8,8 @@ import { ContactModal } from "@/components/ui/ContactModal";
 import { HERO_COMPUTER_HEIGHT } from "@/components/three/HeroComputerPoster";
 import { Download, Mail, Code2, MapPin } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
+import { WithYears } from "@/components/ui/YearsOfExperience";
+import { PROFILE } from "@/lib/profile";
 
 // three.js is ~600 KB, so the 3D computer loads client-side in its own chunk.
 // The empty box has the same footprint, so nothing shifts when it arrives;
@@ -45,11 +47,11 @@ export function HeroSection({ coreStack }: { coreStack: string[] }) {
             <div className="order-1 lg:order-none flex flex-wrap items-center gap-3">
               <Badge variant="status-active" className="py-1 px-3">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse mr-2" />
-                AVAILABLE FOR NEW PROJECTS & ROLES
+                {PROFILE.availability.toUpperCase()}
               </Badge>
               <div className="hidden sm:flex items-center gap-1.5 text-xs font-mono text-text-muted bg-surface/60 border border-border px-3 py-1 rounded-full backdrop-blur-sm">
                 <MapPin className="w-3.5 h-3.5 text-primary" />
-                <span>Rome, Italy (Remote)</span>
+                <span>{PROFILE.location} · Remote</span>
               </div>
             </div>
 
@@ -59,30 +61,54 @@ export function HeroSection({ coreStack }: { coreStack: string[] }) {
                 Hi, my name is
               </span>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-text-main font-sans leading-[1.1]">
-                Davide Fedele
+                {PROFILE.name}
               </h1>
               <h2 className="text-[1.375rem] sm:text-3xl lg:text-4xl font-bold tracking-tight text-text-muted font-sans leading-snug">
-                I build clean high-performance{" "}
+                {PROFILE.headline}{" "}
                 <div className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400">
-                  web applications
+                  {PROFILE.headlineAccent}
                 </div>
               </h2>
             </div>
 
-            {/* Impactful & Likable Bio */}
-            <p className="order-4 lg:order-none text-base sm:text-lg text-text-muted font-sans leading-relaxed max-w-2xl">
-              <strong className="text-text-main font-semibold">
-                Frontend Engineer
-              </strong>{" "}
-              specializing in React and Next.js, building web and mobile
-              products for enterprise clients. Growing toward full-stack
-              ownership: CI/CD pipelines, Node.js and platform upgrades.
-            </p>
+            {/* Bio from src/data/profile.json: one sentence per line, the first opens with the title in bold */}
+            <div className="order-4 lg:order-none space-y-3 max-w-2xl">
+              <p className="text-base sm:text-lg text-text-muted font-sans leading-relaxed space-y-1.5">
+                {PROFILE.bio.map((sentence, i) => (
+                  <span key={i} className="block">
+                    {i === 0 && sentence.startsWith(PROFILE.title) ? (
+                      <>
+                        <strong className="text-text-main font-semibold">
+                          {PROFILE.title}
+                        </strong>
+                        <WithYears text={sentence.slice(PROFILE.title.length)} />
+                      </>
+                    ) : (
+                      <WithYears text={sentence} />
+                    )}
+                  </span>
+                ))}
+              </p>
+              <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-xs font-mono text-text-muted">
+                {[
+                  PROFILE.workAuthorization,
+                  PROFILE.languagesLabel,
+                  PROFILE.workMode,
+                ].map((fact) => (
+                  <li
+                    key={fact}
+                    className="flex items-center gap-2 before:size-1 before:rounded-full before:bg-primary"
+                  >
+                    {fact}
+                  </li>
+                ))}
+              </ul>
+            </div>
 
             {/* Action Buttons & Social Links */}
             <div className="order-5 lg:order-none lg:pt-2 flex sm:gap-4 gap-2 flex-wrap items-center flex-col items-start">
               <div className="flex sm:gap-4 gap-3">
-                <a href="/resume.pdf" download="Davide_Fedele_Resume.pdf">
+                <a href={PROFILE.links.resume} download="Davide_Fedele_Resume.pdf">
                   <Button
                     variant="primary"
                     size="lg"
@@ -111,7 +137,7 @@ export function HeroSection({ coreStack }: { coreStack: string[] }) {
               {/* Social Icon Bar */}
               <div className="flex items-center gap-2 border-border/80">
                 <a
-                  href="https://linkedin.com/in/davide-fedele"
+                  href={PROFILE.links.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn Profile"
@@ -120,7 +146,7 @@ export function HeroSection({ coreStack }: { coreStack: string[] }) {
                   <LinkedinIcon className="w-4 h-4" />
                 </a>
                 <a
-                  href="https://github.com/davixx95"
+                  href={PROFILE.links.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub Profile"
@@ -129,7 +155,7 @@ export function HeroSection({ coreStack }: { coreStack: string[] }) {
                   <GithubIcon className="w-4 h-4" />
                 </a>
                 <a
-                  href="mailto:davide@fedele.dev"
+                  href={`mailto:${PROFILE.links.email}`}
                   aria-label="Send Email"
                   className="p-2.5 rounded-lg border border-border bg-surface/50 text-text-muted hover:text-primary hover:border-primary/50 transition-all hover:scale-105"
                 >

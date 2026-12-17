@@ -1,13 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { Project } from "@/types";
+import { CaseStudy, Project } from "@/types";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { FolderGit2, ExternalLink, Layers } from "lucide-react";
 import { GithubIcon } from "@/components/ui/BrandIcons";
 import { motion, AnimatePresence } from "framer-motion";
 import useMeasure from "react-use-measure";
+
+const CASE_STUDY_FIELDS: { key: keyof CaseStudy; label: string }[] = [
+  { key: "problem", label: "Problem" },
+  { key: "role", label: "My role" },
+  { key: "approach", label: "Approach" },
+  { key: "outcome", label: "Outcome" },
+];
 
 interface ProjectsSectionProps {
   projects: Project[];
@@ -121,6 +128,26 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                         <p className="text-sm text-text-muted leading-relaxed font-sans">
                           {project.description}
                         </p>
+
+                        {project.caseStudy && (
+                          <dl className="space-y-2.5 text-sm font-sans">
+                            {CASE_STUDY_FIELDS.map(({ key, label }) =>
+                              project.caseStudy?.[key] ? (
+                                <div
+                                  key={key}
+                                  className="grid grid-cols-[5.5rem_1fr] gap-3"
+                                >
+                                  <dt className="pt-0.5 text-[11px] font-mono uppercase tracking-wider text-primary">
+                                    {label}
+                                  </dt>
+                                  <dd className="text-text-main leading-relaxed">
+                                    {project.caseStudy[key]}
+                                  </dd>
+                                </div>
+                              ) : null,
+                            )}
+                          </dl>
+                        )}
                       </div>
 
                       <div className="space-y-4 pt-4 border-t border-border/60">

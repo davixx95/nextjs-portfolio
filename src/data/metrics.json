@@ -1,20 +1,21 @@
 [
   {
-    "id": "metric-1",
-    "label": "YEARS OF EXPERIENCE",
+    "id": "years",
+    "label": "YEARS SHIPPING PRODUCTION FRONTENDS",
     "value": "4+",
-    "description": "Building enterprise React & web applications"
+    "computed": "yearsOfExperience",
+    "description": "Enterprise React, Next.js and Angular apps at NTT DATA, HCL Technologies and Contrader"
   },
   {
-    "id": "metric-2",
-    "label": "PLATFORMS, ONE CODEBASE",
-    "value": "3",
-    "description": "Web, iOS and Android from the Next.js codebase I work on daily"
+    "id": "products",
+    "label": "ENTERPRISE PRODUCTS SHIPPED ON",
+    "value": "4",
+    "description": "Pellegrini's Gleater, Alfasigma's factory telemetry, HCL BigFix and NTT DATA banking portals"
   },
   {
-    "id": "metric-3",
-    "label": "TIMEZONES",
-    "value": "3",
-    "description": "Day-to-day collaboration with engineering teams in the US, Europe, and India"
+    "id": "pipeline",
+    "label": "CI JOBS, NOW IN PARALLEL",
+    "value": "1 → 3",
+    "description": "Split Gleater's monolithic pipeline into parallel unit-test, E2E and build jobs, with every tool version pinned"
   }
 ]

@@ -7,6 +7,7 @@ import { Button } from "./Button";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTheme } from "next-themes";
+import { PROFILE } from "@/lib/profile";
 
 const CONTACT_ENDPOINT =
   process.env.NEXT_PUBLIC_CONTACT_ENDPOINT ??
@@ -58,7 +59,7 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
     message: "",
   });
 
-  const emailAddress = "davide@fedele.dev";
+  const emailAddress = PROFILE.links.email;
 
   // Render the Turnstile widget while the form is on screen; remove it when
   // the modal closes or switches to the success state.
@@ -342,7 +343,7 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
                 <span>Or connect directly on:</span>
                 <div className="flex gap-3">
                   <a
-                    href="https://github.com/davixx95"
+                    href={PROFILE.links.github}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-1 hover:text-primary transition-colors"
@@ -351,7 +352,7 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
                     <span className="font-mono">GitHub</span>
                   </a>
                   <a
-                    href="https://linkedin.com/in/davide-fedele"
+                    href={PROFILE.links.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-1 hover:text-primary transition-colors"

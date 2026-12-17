@@ -2,7 +2,9 @@ import experienceData from "@/data/experience.json";
 import projectsData from "@/data/projects.json";
 import skillsData from "@/data/skills.json";
 import metricsData from "@/data/metrics.json";
-import { WorkExperience, Project, SkillCategory, Metric } from "@/types";
+import howIWorkData from "@/data/how-i-work.json";
+import { WorkExperience, Project, SkillCategory, Metric, HowIWork } from "@/types";
+import { PROFILE, withYears, yearsLabel } from "@/lib/profile";
 
 /**
  * A tiny in-memory filesystem for the hero terminal.
@@ -30,13 +32,13 @@ export const HOME_LABEL = "~";
 export const HOME_ABSOLUTE = "/home/davide";
 
 export const CONTACT = {
-  email: "davide@fedele.dev",
-  linkedin: "https://linkedin.com/in/davide-fedele",
-  github: "https://github.com/davixx95",
-  resume: "/resume.pdf",
+  email: PROFILE.links.email,
+  linkedin: PROFILE.links.linkedin,
+  github: PROFILE.links.github,
+  resume: PROFILE.links.resume,
 };
 
-const slugify = (value: string) =>
+export const slugify = (value: string) =>
   value
     .toLowerCase()
     .replace(/&/g, "and")
@@ -52,17 +54,22 @@ const dir = (children: Record<string, FsNode>): FsDir => ({
 function buildAbout(experiences: WorkExperience[], metrics: Metric[]) {
   const current = experiences.find((e) => e.isCurrent);
   return [
-    "# Davide Fedele",
-    `${current?.role ?? "Front End Developer"} · Rome, Italy (Remote)`,
+    `# ${PROFILE.name}`,
+    `${PROFILE.title} · ${PROFILE.location} (Remote)`,
     "",
-    "Frontend Engineer specializing in React and Next.js, building web and mobile products for enterprise clients. Growing toward full-stack ownership: CI/CD pipelines, Node.js and platform upgrades.",
+    withYears(PROFILE.bio.join(" "), new Date()),
+    "",
+    `${PROFILE.workAuthorization} · ${PROFILE.languagesLabel} · ${PROFILE.workMode}`,
     "",
     "## Quick facts",
-    ...metrics.map((m) => `- ${m.value} ${m.label.toLowerCase()}: ${m.description}`),
+    ...metrics.map(
+      (m) =>
+        `- ${m.computed === "yearsOfExperience" ? yearsLabel(new Date()) : m.value} ${m.label.toLowerCase()}: ${m.description}`,
+    ),
     "",
     "## Right now",
     ...(current ? [`- ${current.role} @ ${current.company}`] : []),
-    "- Available for new projects & roles",
+    `- ${PROFILE.availability}`,
     "- Daily driver: NixOS + Hyprland + nvim",
     "",
     "Next: `ls experience` or `cat contact.txt`",
@@ -70,20 +77,19 @@ function buildAbout(experiences: WorkExperience[], metrics: Metric[]) {
 }
 
 function buildHowIWork() {
+  const { intro, principles, loop } = howIWorkData as HowIWork;
   return [
     "# How I work",
     "",
     // Prose stays on one line per paragraph: the terminal soft-wraps to
     // its own width, and hard breaks would double-wrap on narrow screens.
-    "I don't do my best work from memory under a stopwatch, and neither does anyone else. Give me a problem and some time, and I'll get up to speed on the codebase, check my assumptions, and come back with a solution I've verified.",
-    "",
-    "That's how I've joined every team so far: steadily, and with work that holds up.",
+    intro,
     "",
     "## In practice",
-    "- I read the code before I change it",
-    "- I'd rather ask one more question than ship one more bug",
-    "- AI writes drafts; I review every diff, run the tests and check the result myself",
-    "- When I don't know something, I say so, then I go find out",
+    ...principles.map((pr) => `- ${pr.title}: ${pr.body}`),
+    "",
+    "## The loop",
+    loop.join(" → "),
   ].join("\n");
 }
 
@@ -110,26 +116,42 @@ function buildExperience(e: WorkExperience) {
   ].join("\n");
 }
 
+const CASE_STUDY_LABELS = {
+  problem: "Problem",
+  role: "My role",
+  approach: "Approach",
+  outcome: "Outcome",
+} as const;
+
 function buildProject(p: Project) {
+  const study = p.caseStudy ?? {};
+  const caseLines = (
+    Object.keys(CASE_STUDY_LABELS) as (keyof typeof CASE_STUDY_LABELS)[]
+  ).flatMap((key) =>
+    study[key] ? [`## ${CASE_STUDY_LABELS[key]}`, study[key], ""] : [],
+  );
   return [
     `# ${p.title}`,
     `status: ${p.status}`,
     "",
     p.description,
     "",
+    ...caseLines,
     `Tags: ${p.tags.join(", ")}`,
     ...(p.githubUrl ? [`Code: ${p.githubUrl}`] : []),
     ...(p.liveUrl ? [`Live: ${p.liveUrl}`] : []),
   ].join("\n");
 }
 
+const TIER_MARK = { core: "★", working: "◆", familiar: "·" } as const;
+
 function buildSkills(c: SkillCategory) {
   return [
     `# ${c.category}`,
     "",
-    ...c.skills.map((s) => `${s.isPrimary ? "★" : "·"} ${s.name}`),
+    ...c.skills.map((s) => `${TIER_MARK[s.tier]} ${s.name}`),
     "",
-    "★ = daily driver",
+    "★ core, daily driver   ◆ working, shipped with it recently   · familiar",
   ].join("\n");
 }
 

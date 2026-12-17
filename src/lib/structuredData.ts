@@ -1,6 +1,7 @@
 import experienceData from "@/data/experience.json";
 import skillsData from "@/data/skills.json";
 import { WorkExperience, SkillCategory } from "@/types";
+import { PROFILE, withYears } from "@/lib/profile";
 
 const SITE_URL = "https://davide.fedele.dev";
 
@@ -11,7 +12,7 @@ const currentRole = experiences.find((exp) => exp.isCurrent);
 
 const knowsAbout = skillCategories
   .flatMap((category) => category.skills)
-  .filter((skill) => skill.isPrimary)
+  .filter((skill) => skill.tier === "core")
   .map((skill) => skill.name);
 
 export function getPersonJsonLd() {
@@ -21,17 +22,14 @@ export function getPersonJsonLd() {
       {
         "@type": "Person",
         "@id": `${SITE_URL}/#person`,
-        name: "Davide Fedele",
+        name: PROFILE.name,
         url: SITE_URL,
         image: `${SITE_URL}/headshot.webp`,
-        jobTitle: "Frontend Engineer",
-        description:
-          "Frontend Engineer specializing in React and Next.js, building web and mobile products for enterprise clients and growing toward full-stack ownership.",
-        email: "mailto:davide@fedele.dev",
-        sameAs: [
-          "https://github.com/davixx95",
-          "https://linkedin.com/in/davide-fedele",
-        ],
+        jobTitle: PROFILE.title,
+        description: withYears(PROFILE.bio.join(" ")),
+        email: `mailto:${PROFILE.links.email}`,
+        sameAs: [PROFILE.links.github, PROFILE.links.linkedin],
+        knowsLanguage: PROFILE.languages,
         address: {
           "@type": "PostalAddress",
           addressLocality: "Rome",
@@ -49,16 +47,15 @@ export function getPersonJsonLd() {
         "@type": "WebSite",
         "@id": `${SITE_URL}/#website`,
         url: SITE_URL,
-        name: "Davide Fedele — Portfolio",
+        name: `${PROFILE.name} — Portfolio`,
         publisher: { "@id": `${SITE_URL}/#person` },
       },
       {
         "@type": "ProfilePage",
         "@id": `${SITE_URL}/#profilepage`,
         url: SITE_URL,
-        name: "Davide Fedele | Frontend Engineer",
-        description:
-          "Frontend Engineer in Rome (remote) building React and Next.js products for enterprise clients, growing toward full-stack ownership.",
+        name: `${PROFILE.name} | ${PROFILE.title}`,
+        description: withYears(PROFILE.summary),
         isPartOf: { "@id": `${SITE_URL}/#website` },
         mainEntity: { "@id": `${SITE_URL}/#person` },
       },
