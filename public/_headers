@@ -1,0 +1,5 @@
+# Cloudflare Pages headers. The build-time social card has no file extension,
+# so give it an explicit type for LinkedIn/X crawlers.
+/opengraph-image
+  Content-Type: image/png
+  Cache-Control: public, max-age=86400
